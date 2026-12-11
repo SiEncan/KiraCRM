@@ -299,14 +299,20 @@ function renderPredictionResult(predictionResult) {
 
   getElement("resultTitle").textContent = "Perkiraan untuk laporan ini";
   getElement("resultState").textContent = "Selesai dihitung";
-  // 2. Isi rentang, estimasi jam, dan perkiraan tanggal selesai.
-  getElement("range").textContent = predictionResult.interval
-    ? formatCount(predictionResult.interval.lower) +
+  // 2. Mulai 24 jam, utamakan hari. Angka jam tetap ditampilkan sebagai rincian.
+  const interval = predictionResult.interval;
+  const rangeHours = interval
+    ? formatCount(interval.lower) +
       " - " +
-      formatCount(predictionResult.interval.upper) +
+      formatCount(interval.upper) +
       " jam"
     : "Belum cukup data";
-  getElement("rangeDays").textContent = formatRangeDays(predictionResult.interval);
+  const rangeInDays = interval && interval.upper >= 24;
+  const rangeDays = rangeInDays && interval.lower < 24
+    ? formatCount(interval.lower) + " jam - " + formatCount(Math.floor(interval.upper / 24)) + " hari"
+    : formatRangeDays(interval).replace(/^Sekitar /, "");
+  getElement("range").textContent = rangeInDays ? rangeDays : rangeHours;
+  getElement("rangeDays").textContent = rangeInDays ? rangeHours : rangeDays;
 
   getElement("rangeDays").hidden = !predictionResult.interval;
   getElement("rangeDates").textContent = predictionResult.interval
@@ -314,10 +320,13 @@ function renderPredictionResult(predictionResult) {
       " sampai " +
       formatDate(predictionResult.interval.upper_date)
     : "Estimasi titik tersedia, tetapi prediksi OOF latihan belum cukup untuk menampilkan rentang.";
-  getElement("estimate").textContent = formatNumber(predictionResult.estimate) + " jam";
-  getElement("estimateDays").textContent = predictionResult.estimate < 24
-    ? "Kurang dari 1 hari"
-    : "Sekitar " + formatCount(predictionResult.estimate / 24) + " hari";
+  const estimateHours = formatNumber(predictionResult.estimate) + " jam";
+  const estimateInDays = predictionResult.estimate >= 24;
+  const estimateDays = estimateInDays
+    ? formatCount(predictionResult.estimate / 24) + " hari"
+    : "Kurang dari 1 hari";
+  getElement("estimate").textContent = estimateInDays ? estimateDays : estimateHours;
+  getElement("estimateDays").textContent = estimateInDays ? estimateHours : estimateDays;
 
   getElement("finish").textContent =
     "Perkiraan selesai: " + formatDate(predictionResult.finish);
@@ -325,9 +334,7 @@ function renderPredictionResult(predictionResult) {
 
   // Angka, keterangan hari, dan susunan hasil sama pada halaman warga dan analisis.
   getElement("citizenEstimate").textContent = getElement("estimate").textContent;
-  getElement("citizenEstimateDays").textContent = predictionResult.estimate < 24
-    ? "Kurang dari 1 hari"
-    : getElement("estimateDays").textContent;
+  getElement("citizenEstimateDays").textContent = getElement("estimateDays").textContent;
   getElement("citizenFinish").textContent =
     "Perkiraan selesai: " + formatDate(predictionResult.finish);
   getElement("citizenRange").textContent = getElement("range").textContent;

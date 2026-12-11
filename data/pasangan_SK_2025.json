@@ -1,0 +1,207 @@
+[
+  {
+    "kode_pemeriksaan": "A1",
+    "kategori_laporan": "Bantuan Sosial",
+    "rincian_masalah": "Informasi bantuan sosial (KLJ, KPDJ, KAJ, dll)"
+  },
+  {
+    "kode_pemeriksaan": "A2",
+    "kategori_laporan": "Gangguan dan Kebisingan",
+    "rincian_masalah": "Gangguan Aplikasi yang terintegrasi dengan Aplikasi Jaki"
+  },
+  {
+    "kode_pemeriksaan": "A3",
+    "kategori_laporan": "Jalan",
+    "rincian_masalah": "Jalan rusak dan berlubang"
+  },
+  {
+    "kode_pemeriksaan": "A4",
+    "kategori_laporan": "Jalan",
+    "rincian_masalah": "Keluhan separator/kanstin/MCB Busway rusak"
+  },
+  {
+    "kode_pemeriksaan": "A5",
+    "kategori_laporan": "Jaringan Listrik",
+    "rincian_masalah": "Kabel/jaringan utilitas semerawut antar tiang PJU dan/atau kabel utilitas putus yang mengganggu pengguna jalan"
+  },
+  {
+    "kode_pemeriksaan": "A6",
+    "kategori_laporan": "Jaringan Listrik",
+    "rincian_masalah": "Keluhan PLN terkait dengan pemadaman/mati lampu/aliran listrik bocor pada tiang PLN"
+  },
+  {
+    "kode_pemeriksaan": "A7",
+    "kategori_laporan": "Jaringan Listrik",
+    "rincian_masalah": "Lampu PJU tidak menyala pada malam hari"
+  },
+  {
+    "kode_pemeriksaan": "A8",
+    "kategori_laporan": "Jembatan/JPO/Halte",
+    "rincian_masalah": "JPO dan/atau halte rusak yang menjadi kewenangan PT Transjakarta sesuai Peraturan Gubernur Nomor 20 Tahun 2019"
+  },
+  {
+    "kode_pemeriksaan": "A9",
+    "kategori_laporan": "Jembatan/JPO/Halte",
+    "rincian_masalah": "Jembatan Penyebrangan Orang (JPO) dan/atau Halte Rusak"
+  },
+  {
+    "kode_pemeriksaan": "A10",
+    "kategori_laporan": "Jembatan/JPO/Halte",
+    "rincian_masalah": "Jembatan rusak berat (eg. Jalan Longsor, amblas, pondasi, abutment dan pier rusak)"
+  },
+  {
+    "kode_pemeriksaan": "A11",
+    "kategori_laporan": "Keluhan Galian/Sisa Proyek",
+    "rincian_masalah": "Keluhan sisa proyek pembangunan/pelebaran jalan menimbulkan sampah"
+  },
+  {
+    "kode_pemeriksaan": "A12",
+    "kategori_laporan": "Keluhan Pelayanan",
+    "rincian_masalah": "Keluhan terkait dengan pelayanan di Kelurahan"
+  },
+  {
+    "kode_pemeriksaan": "A13",
+    "kategori_laporan": "Parkir Liar",
+    "rincian_masalah": "Keluhan parkir liar di kawasan yang dikelola oleh BUMD (halte LRT, MRT, Transjakarta, dll)"
+  },
+  {
+    "kode_pemeriksaan": "A14",
+    "kategori_laporan": "Pertanahan",
+    "rincian_masalah": "Permasalahan terkait dengan sertifikat tanah dan/atau program PTSL"
+  },
+  {
+    "kode_pemeriksaan": "A15",
+    "kategori_laporan": "Pohon",
+    "rincian_masalah": "Permohonan pemangkasan/penopingan pohon  rimbun/mengganggu di area permukiman/privat/rumah warga"
+  },
+  {
+    "kode_pemeriksaan": "A16",
+    "kategori_laporan": "Reklame/Spanduk",
+    "rincian_masalah": "Keluahan spanduk/alat peraga/banner partai politik"
+  },
+  {
+    "kode_pemeriksaan": "A17",
+    "kategori_laporan": "Reklame/Spanduk",
+    "rincian_masalah": "Reklame resmi (berizin) namun belum membayar pajak"
+  },
+  {
+    "kode_pemeriksaan": "A18",
+    "kategori_laporan": "Sampah",
+    "rincian_masalah": "Keluhan sampah di kawasan yang dikelola oleh BUMD (halte LRT, MRT, Transjakarta, dll)"
+  },
+  {
+    "kode_pemeriksaan": "A19",
+    "kategori_laporan": "Sampah",
+    "rincian_masalah": "Timbunan sampah liar  yang volumenya melebihi kapasitas kendaraan pengangkut PPSU Kelurahan"
+  },
+  {
+    "kode_pemeriksaan": "A20",
+    "kategori_laporan": "Transportasi Publik",
+    "rincian_masalah": "Keluhan terkait dengan layanan  transportasi publik yang dikelola oleh BUMD (LRT, MRT, Transjakarta, Jak Lingko, dll)"
+  },
+  {
+    "kode_pemeriksaan": "A21",
+    "kategori_laporan": "Trotoar",
+    "rincian_masalah": "Trotoar belum ada guiding block atau guiding block (akses disabilitas) rusak"
+  },
+  {
+    "kode_pemeriksaan": "C1",
+    "kategori_laporan": "Bantuan Sosial",
+    "rincian_masalah": "Informasi bantuan sosial biaya pendidikan (KJP Plus/KJMU/BPMS/BOP/BOS)"
+  },
+  {
+    "kode_pemeriksaan": "C2",
+    "kategori_laporan": "Gangguan dan Kebisingan",
+    "rincian_masalah": "Kebisingan akibat operasional pabrik /hotel /gedung /apartemen / kegiatan usaha yang mempunyai izin lingkungan (Amdal,UKL UPL, dan SPPL)"
+  },
+  {
+    "kode_pemeriksaan": "C3",
+    "kategori_laporan": "Gangguan dan Kebisingan",
+    "rincian_masalah": "Kebisingan akibat pembangunan pabrik /hotel /gedung /apartemen / kegiatan usaha yang mempunyai izin lingkungan (Amdal,UKL UPL, dan SPPL)"
+  },
+  {
+    "kode_pemeriksaan": "C4",
+    "kategori_laporan": "Jak Wifi",
+    "rincian_masalah": "Gangguan koneksi/ gangguan link/ gangguan infrastruktur/ gangguang elektrical"
+  },
+  {
+    "kode_pemeriksaan": "C5",
+    "kategori_laporan": "Jaringan Listrik",
+    "rincian_masalah": "Lampu PJU Padam atau rusak pada high mast pole (H = 20 s.d 25 meter)"
+  },
+  {
+    "kode_pemeriksaan": "C6",
+    "kategori_laporan": "Jaringan Listrik",
+    "rincian_masalah": "Lampu PJU menyala diliuar jam operasional (18:00 s.d 06:00)"
+  },
+  {
+    "kode_pemeriksaan": "C7",
+    "kategori_laporan": "Keluhan Pelayanan",
+    "rincian_masalah": "Keluhan terkait dengan layanan BUMD"
+  },
+  {
+    "kode_pemeriksaan": "C8",
+    "kategori_laporan": "Pelayanan Kesehatan",
+    "rincian_masalah": "Keluhan terkait dengan pelayanan kesehatan Puskesmas dan/atau RSUD"
+  },
+  {
+    "kode_pemeriksaan": "C9",
+    "kategori_laporan": "Penanganan Banjir",
+    "rincian_masalah": "Keluhan genangan/banjir yang disebabkan kapasitas saluran tidak memadai, turap kali jebol, daerah cekungan sehingga butuh pompa air, sungai/kali yang ada belum di normalisasi, sungai/saluran mengalami pendangkalan, dll"
+  },
+  {
+    "kode_pemeriksaan": "C10",
+    "kategori_laporan": "Perlengkapan Lalu Lintas",
+    "rincian_masalah": "Permohonan perbaikan perlengkapan jalan yang rusak antara lain rambu (terkecuali P coret), marka jalan, speed trap, atau cermin lalu lintas, lampu lalu lintas/pelican crosing/warning lightpada Jalan Umum"
+  },
+  {
+    "kode_pemeriksaan": "C11",
+    "kategori_laporan": "Pungutan Liar",
+    "rincian_masalah": "Pungutan liar oleh Organisasi Kemasyarakatan (Ormas)"
+  },
+  {
+    "kode_pemeriksaan": "C12",
+    "kategori_laporan": "Sampah",
+    "rincian_masalah": "Ceceran material padat/sampah yang berserakan di jalan, saluran, taman, jalur hijau, area pantai, trotoar, bangunan dan/atau ruang publik"
+  },
+  {
+    "kode_pemeriksaan": "C13",
+    "kategori_laporan": "Sampah",
+    "rincian_masalah": "Keluhan sampah di kawasan yang dikelola Pemerintah Pusat dan Swasta ( Kawasan GBK, Kawasan PPK Kemayoran, pelabuhan, bandar udara, jalan tol, kawasan PT KAI, Mabes TNI/Polri)"
+  },
+  {
+    "kode_pemeriksaan": "C14",
+    "kategori_laporan": "Sampah",
+    "rincian_masalah": "Timbunan sampah liar dan/atau ceceran sampah di lingkungan permukiman atau area publik dengan volume ≤ 4 m³ (1 mobil hilux)"
+  },
+  {
+    "kode_pemeriksaan": "C15",
+    "kategori_laporan": "Tata Ruang dan Bangunan",
+    "rincian_masalah": "Bangunan tidak berizin (tanpa IMB)/tidak sesuai izin (IMB)"
+  },
+  {
+    "kode_pemeriksaan": "D1",
+    "kategori_laporan": "Bantuan Sosial",
+    "rincian_masalah": "Keluhan terkait bantuan sosial (KLJ, KPDJ, KAJ, dll)"
+  },
+  {
+    "kode_pemeriksaan": "D2",
+    "kategori_laporan": "Jaringan Listrik",
+    "rincian_masalah": "Keluhan terkait aliran listrik bocor pada tiang PJU yang berbahaya bila tersentuh"
+  },
+  {
+    "kode_pemeriksaan": "D3",
+    "kategori_laporan": "Keluhan Fasilitas Gedung Pemda (sekolah, kantor)",
+    "rincian_masalah": "Papan Nama Aset Pemerintah Provinsi DKI Jakarta Rusak/Hilang"
+  },
+  {
+    "kode_pemeriksaan": "D4",
+    "kategori_laporan": "RPTRA",
+    "rincian_masalah": "Keluhan terkait pelayanan RPTRA (jam buka-tutup, sikap petugas, dll.)"
+  },
+  {
+    "kode_pemeriksaan": "B1",
+    "kategori_laporan": "Bantuan Sosial",
+    "rincian_masalah": "Informasi pendaftaran DTKS/FMOTM"
+  }
+]

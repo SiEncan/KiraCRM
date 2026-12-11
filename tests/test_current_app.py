@@ -92,6 +92,24 @@ class CurrentAppTests(unittest.TestCase):
             for path in ("/", "/options.json", "/api/options", "/static/js/app.js"):
                 self.assertEqual(client.get(path).status_code, 404)
 
+    def test_context_returns_current_sk_for_utilities_and_lain_lain(self):
+        cases = [
+            ("Jaringan Utilitas", "Lampu PJU padam malam hari", 46),
+            ("Jaringan Utilitas", "Tiang PJU miring atau roboh perlu diganti", 46),
+            ("Arus Lalu Lintas", "Lain-lain", 13),
+        ]
+        for category, detail, page in cases:
+            with self.subTest(category=category, detail=detail):
+                response = self.post("/api/context", {
+                    **self.report, "kategori_laporan": category,
+                    "rincian_masalah": detail, "unit_penanganan": "",
+                })
+                self.assertEqual(response.status_code, 200, response.json)
+                reference = response.json["sk"]
+                self.assertTrue(reference["available"], reference)
+                self.assertEqual(reference["version"], "175/2025")
+                self.assertEqual(reference["page"], page)
+
 
 if __name__ == "__main__":
     unittest.main()

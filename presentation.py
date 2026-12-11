@@ -1,13 +1,16 @@
 """Siapkan pembanding, grafik, dan acuan SK bagi aplikasi CRM."""
 
 from pathlib import Path
+import json
 import re
 import unicodedata
 import numpy as np
 import pandas as pd
 from engine import ROOT, ANALYSIS_SOURCE, MODEL_PER_RANGKAIAN, ALGORITHMS, matrix, format_count
+from sk_reference import SKRuleBook, normalize_sk_text
 
-RULES = ROOT / "data/aturan_SK.csv"
+RULES = ROOT / "data/acuan_SK_aplikasi.json"
+PREFERRED_SK_2025 = ROOT / "data/pasangan_SK_2025.json"
 ANALYSIS_PREDICTIONS = ANALYSIS_SOURCE / "prediksi_semua_kombinasi.csv"
 ANALYSIS_ROUTES = {
     "lengkap": ("lengkap__tfidf", "lengkap"),
@@ -26,6 +29,18 @@ def normalize(value):
     value = unicodedata.normalize("NFKC", str(value)).casefold()
 
     return " ".join(re.sub("[^\\w\\s]", " ", value).split())
+
+
+def load_sk_rules():
+    """Baca katalog aturan aplikasi yang tidak bergantung pada Lampiran 8."""
+
+    rules = SKRuleBook(json.loads(RULES.read_text(encoding="utf-8")))
+    approved = json.loads(PREFERRED_SK_2025.read_text(encoding="utf-8"))
+    preferred_pairs = {
+        (normalize_sk_text(item["kategori_laporan"]), normalize_sk_text(item["rincian_masalah"]))
+        for item in approved
+    }
+    return rules, preferred_pairs
 
 
 def metrics(actual, prediction):
@@ -87,11 +102,9 @@ class Presentation:
         # engine dikirim dari create_app() saat objek Presentation dibuat. Simpan sebagai
         # self.engine supaya fungsi lain bisa memakai model dan data yang sama.
         self.engine = engine
-        # aturan_SK.csv berisi tabel acuan dari dua PDF SK. Dipakai untuk membandingkan hasil
-        # model, tidak untuk menghitung atau melatih prediksinya.
-        self.rules = pd.read_csv(RULES, float_precision="round_trip").fillna("")
-        self.rules["_category"] = self.rules["Kategori CRM"].map(normalize)
-        self.rules["_detail"] = self.rules["Rincian dataset"].map(normalize)
+        # Katalog ini hanya berisi aturan dan pasangan rincian aplikasi. Statistik
+        # serta pilihan masa SK pada Lampiran 8 tidak menentukan acuan yang dibaca.
+        self.rules, self.preferred_sk_2025 = load_sk_rules()
 
         # Tabel ini berisi hasil pengujian tersimpan, bukan hasil latihan baru.
         # Metrik seluruh uji memakai hasil prediksi yang sudah disimpan saat eksperimen. Kartu
@@ -153,151 +166,9 @@ class Presentation:
         )
 
     def sk(self, isian):
-        """Utamakan kecocokan teks rincian pada kedua SK, tanpa memakai tanggal."""
+        """Cari acuan dari katalog SK aplikasi, tanpa memakai periode laporan."""
 
-        # base menampung jawaban awal saat aturan SK belum ketemu. dict(base, ...) menyalin
-        # isinya lalu menambah atau mengganti bagian yang diperlukan.
-        base = dict(
-            available=False,
-            version=None,
-            bands=[],
-            selection_reason=(
-                "Acuan pembanding dipilih berdasarkan kecocokan rincian pada dua SK."
-            ),
-            note=(
-                "Acuan berasal dari dua SK yang digunakan dalam penelitian; bukan "
-                "verifikasi pembaruan peraturan setelah 2025."
-            ),
-        )
-
-        if not isian["rincian_masalah"]:
-            return dict(
-                base, reason="Pilih rincian masalah untuk melihat acuan waktu pada SK Sekda."
-            )
-
-        # Cari teks rincian pada kedua SK. Tanggal laporan tidak memilih versi SK di aplikasi
-        # ini. Kategori membantu membedakan nama rincian yang berulang, misalnya Lain-lain.
-        rincian_masalah = normalize(isian["rincian_masalah"])
-        candidates = self.rules[self.rules["_detail"] == rincian_masalah]
-
-        # Rincian seperti Lain-lain dapat dipakai oleh banyak kategori.
-        # Kategori membantu membedakan konteks, bukan menentukan versi SK.
-        same_category = candidates[
-            candidates["_category"] == normalize(isian["kategori_laporan"])
-        ]
-
-        if not same_category.empty:
-            candidates = same_category
-        elif candidates["_category"].nunique() > 1:
-            candidates = candidates.iloc[:0]
-
-        candidates = candidates[
-            candidates["Versi SK"].isin(["99/2022", "175/2025"])
-            & candidates["Status pencocokan"].ne("Aturan tidak ditemukan")
-        ]
-
-        if candidates.empty:
-            return dict(
-                base,
-                reason="Acuan waktu untuk rincian ini belum tersedia di aplikasi.",
-            )
-
-        # Teks yang persis sama didahulukan dari pasangan berdasarkan kesamaan isi.
-        exact = candidates[
-            candidates["Rincian pasangan SK"].map(normalize) == rincian_masalah
-        ]
-
-        if not exact.empty:
-            candidates = exact
-
-        # Jika tingkat kecocokannya sama, gunakan versi yang lebih baru.
-        version = (
-            "175/2025"
-            if candidates["Versi SK"].eq("175/2025").any()
-            else "99/2022"
-        )
-        base["version"] = version
-        candidates = candidates[candidates["Versi SK"] == version]
-
-        columns = [
-            "Rincian pasangan SK",
-            "100% min",
-            "100% max",
-            "80% min",
-            "80% max",
-            "60% min",
-            "60% max",
-            "40% min",
-            "40% max",
-            "Acuan khusus",
-        ]
-        # Beberapa baris bisa punya aturan waktu yang sama. Gabungkan yang sama dulu agar
-        # tidak dianggap sebagai beberapa pilihan berbeda.
-        candidates = candidates.drop_duplicates(subset=columns)
-
-        # Kalau masih tersisa beberapa aturan waktu berbeda, jangan pilih asal salah satunya.
-        if len(candidates) != 1:
-            return dict(
-                base,
-                reason="Acuan waktu belum dapat ditampilkan karena ditemukan beberapa aturan yang berbeda.",
-            )
-
-        row = candidates.iloc[0]
-
-        if row["Status pencocokan"] == "Aturan tidak ditemukan":
-            return dict(
-                base,
-                reason="Acuan waktu untuk rincian ini belum tersedia di aplikasi.",
-            )
-
-        bands = []
-
-        # Ambil batas jam tiap kelompok untuk kotak SK di frontend. Nilai 100/80/60/40 adalah
-        # kelompok waktu SK, bukan akurasi model.
-        for score in [100, 80, 60, 40]:
-            lower_bound, upper_bound = (
-                row[str(score) + "% min"],
-                row[str(score) + "% max"],
-            )
-
-            if lower_bound != "" or upper_bound != "":
-                bands.append(
-                    dict(
-                        score=score,
-                        lower=float(lower_bound) if lower_bound != "" else None,
-                        upper=float(upper_bound) if upper_bound != "" else None,
-                    )
-                )
-
-        special = str(row["Acuan khusus"])
-
-        if not bands and (not special):
-            return dict(
-                base,
-                reason="Rentang waktu untuk rincian ini belum tersedia di aplikasi.",
-            )
-
-        # Sertakan halaman PDF supaya tombol sumber langsung membuka bagian aturan yang
-        # dipakai.
-        if row["Halaman PDF"] != "":
-            page = int(float(row["Halaman PDF"]))
-        else:
-            page = None
-
-        return dict(
-            base,
-            available=True,
-            bands=bands,
-            special=special,
-            page=page,
-            description=str(row["Rincian pasangan SK"]),
-            match=str(row["Status pencocokan"]),
-            source_url="/documents/sk-"
-            + ("99-2022" if version == "99/2022" else "175-2025")
-            + ".pdf"
-            + (f"#page={page}" if page else ""),
-            source_note=str(row["Catatan rentang SK"]),
-        )
+        return self.rules.reference(isian, self.preferred_sk_2025)
 
     # Buat tebakan median dari latihan, lalu cocokkan ke laporan yang dinilai. Durasi aktual
     # laporan tersebut tidak ikut membuat tebakannya.
